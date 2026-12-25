@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>V37 · 全屋精致设计</title><style>
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>V38 · 全屋材质与软装精修</title><style>
 *{box-sizing:border-box}body{margin:0;font:15px system-ui;color:#f9faf6;background:#1e3737}#v{display:block;width:100vw;height:100dvh;touch-action:none;cursor:grab}header,footer{position:fixed;left:0;right:0;display:flex;align-items:center;gap:7px;padding:16px;background:linear-gradient(#142426bc,transparent)}header{top:0;flex-wrap:wrap}footer{bottom:0;flex-direction:column;background:linear-gradient(transparent,#122322ca);padding-top:38px}button,select{cursor:pointer;border:1px solid #fff3;border-radius:22px;background:#193334e6;color:white;font:inherit;padding:9px 13px}button:hover,button.on{background:#f5f1de;color:#213638}strong{font-size:19px;margin-right:auto}#list{display:flex;gap:6px;overflow:auto;width:100%;white-space:nowrap;scrollbar-width:thin}#list button{flex:none}small{text-shadow:0 1px 4px black}dialog{color:#193334;background:#faf9f4;border:0;border-radius:18px;width:min(95vw,950px);max-height:90dvh}dialog::backdrop{background:#182323ad}dialog img{width:100%;display:block}dialog button{position:sticky;top:0;float:right}table{width:100%;text-align:center;border-collapse:collapse}td,th{padding:7px;border-bottom:1px solid #ddd}#joy{position:fixed;left:24px;bottom:125px;display:grid;grid-template-columns:repeat(3,39px);touch-action:none;gap:3px}#joy button{touch-action:none;padding:9px}#tip{position:fixed;top:40%;width:100%;text-align:center} @media(max-width:720px){header,footer{padding:9px;font-size:12px}button,select{padding:8px}strong{width:100%;font-size:16px}#joy{bottom:100px}small{font-size:11px}}
 #more22{display:none}
 header,footer{pointer-events:none}header>*,footer>*{pointer-events:auto}
@@ -16,10 +16,10 @@ footer{padding:6px 9px calc(6px + env(safe-area-inset-bottom));font-size:12px}#h
 #edit36{position:fixed;z-index:6;right:16px;top:78px;width:282px;padding:15px;border:1px solid #e5d6ba99;border-radius:16px;background:#211b16e8;color:#f8efe0;backdrop-filter:blur(16px);box-shadow:0 12px 42px #0005;display:flex;flex-direction:column;gap:9px;font-size:13px}#edit36[hidden]{display:none!important}.e36head,.edit36row{display:flex;align-items:center;justify-content:space-between;gap:7px}.e36head b{font:18px serif}.edit36pad{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.edit36pad i{visibility:hidden}#edit36 button{min-height:36px;padding:7px 10px}#edit36 label{opacity:.8}#edit36 select{width:100%;background:#40352b;color:#fff2df;border-color:#b6a286}.edit36row button{flex:1;padding:7px 5px!important}#edit36 small{font-size:11px;line-height:1.5;color:#e8d8bd}#edit36 button:disabled{opacity:.45}@media(max-width:900px){#edit36{right:8px;top:auto;bottom:calc(88px + env(safe-area-inset-bottom));width:min(278px,76vw);max-height:55dvh;overflow:auto;padding:10px;font-size:12px}.e36head b{font-size:15px}}
 #scheme37{max-width:min(760px,88vw);max-height:82dvh;padding:26px 30px;border:1px solid #c9b392;border-radius:18px;background:#f4eee3;color:#342a21;box-shadow:0 22px 70px #0007;font:15px/1.8 system-ui}#scheme37::backdrop{background:#17130fc4;backdrop-filter:blur(5px)}#scheme37 h2{margin:4px 0 16px;font:28px Georgia,serif;color:#5e422c}#scheme37 p{margin:10px 0}#scheme37 button{float:right;background:#5e4938;color:#fff;border:0;border-radius:7px;padding:8px 14px}#edit36 #scheme37Open{width:100%;background:#68513d;color:#fff;border-color:#a89173}
 </style><canvas id="v"></canvas><div id="tip">正在载入全屋漫游…</div>
-<header id="controls22"><strong id="title">V37 / 全屋精致设计</strong><button id="warm28">切换暖光</button><button id="time16">切到夜晚</button><button id="material32">恢复基础材质</button><button id="render-sample" onclick="document.getElementById('render31').showModal()">静态参考图</button><button id="more22" aria-expanded="false">更多</button><button id="sky23">隐藏示意窗景</button><button id="roof">隐藏吊顶</button><button id="bed27">隐藏床品细节</button><button id="soft26">隐藏窗帘与地毯</button><button id="decor25">隐藏装修细节</button><button id="finish">关闭纹理</button><button onclick="openBox('storage')">收纳图</button><button id="prev" >显示柜门</button><button id="furn" class="on">隐藏家具</button><button id="door">关闭长辈房门</button><button id="change" class="on">切回毛坯</button><select id="eye"><option value="1630">本人 1.63 m</option><option value="1530">妹妹 1.53 m</option><option value="1100">坐姿 1.10 m</option></select><button id="flip">回头</button><button id="reset30">重置当前房间</button><button id="top">鸟瞰</button><button onclick="openBox('plan')">平面图</button><button onclick="openBox('check')">尺寸</button></header>
+<header id="controls22"><strong id="title">V38 / 全屋材质与软装精修</strong><button id="warm28">切换暖光</button><button id="time16">切到夜晚</button><button id="material32">恢复基础材质</button><button id="render-sample" onclick="document.getElementById('render31').showModal()">静态参考图</button><button id="more22" aria-expanded="false">更多</button><button id="sky23">隐藏示意窗景</button><button id="roof">隐藏吊顶</button><button id="bed27">隐藏床品细节</button><button id="soft26">隐藏窗帘与地毯</button><button id="decor25">隐藏装修细节</button><button id="finish">关闭纹理</button><button onclick="openBox('storage')">收纳图</button><button id="prev" >显示柜门</button><button id="furn" class="on">隐藏家具</button><button id="door">关闭长辈房门</button><button id="change" class="on">切回毛坯</button><select id="eye"><option value="1630">本人 1.63 m</option><option value="1530">妹妹 1.53 m</option><option value="1100">坐姿 1.10 m</option></select><button id="flip">回头</button><button id="reset30">重置当前房间</button><button id="top">鸟瞰</button><button onclick="openBox('plan')">平面图</button><button onclick="openBox('check')">尺寸</button></header>
 <aside id="edit36" aria-label="客厅与阳台家具编辑" hidden>
  <div class="e36head"><b>客厅 · 茶阳台</b><button id="edit36Toggle">进入家具编辑</button></div>
- <small id="edit36Hint">V37 全屋：暖米白、胡桃木、亚麻与柔和分区灯光</small>
+ <small id="edit36Hint">V38 全屋：细化木纹、布艺、床品与空间开关</small>
  <button id="scheme37Open" onclick="document.getElementById('scheme37').showModal()">查看全屋设计说明</button>
  <label for="edit36Pick">选择家具</label><select id="edit36Pick" disabled></select>
  <div class="edit36pad" aria-label="微调家具"><i></i><button data-move="0,-100">↑</button><i></i><button data-move="-100,0">←</button><button data-move="0,100">↓</button><button data-move="100,0">→</button></div>
@@ -27,7 +27,7 @@ footer{padding:6px 9px calc(6px + env(safe-area-inset-bottom));font-size:12px}#h
  <div class="edit36row"><button id="edit36Smaller">− 缩小 5%</button><button id="edit36Larger">＋ 放大 5%</button></div><div class="edit36row"><button id="edit36Reset">重置所选</button><button id="edit36Save">保存到本机</button></div>
  <small id="edit36Status">开启后可点选和拖动家具；方向键微调。</small>
 </aside>
-<dialog id="scheme37"><button onclick="this.parentNode.close()">关闭</button><h2>V37 · 全屋精致设计</h2>
+<dialog id="scheme37"><button onclick="this.parentNode.close()">关闭</button><h2>V38 · 全屋材质与软装精修</h2>
 <p><b>整体气质：</b>暖象牙、亚麻、烟熏胡桃木与哑光石材；用低亮暖光强调生活动线，不做满屋过度装饰。</p>
 <p><b>客厅与南阳台：</b>保留南向落地窗、已确认沙发与茶座朝向；延续玻璃手办/茶具柜和胡桃木细节，控制窗边高光。</p>
 <p><b>餐厨：</b>封闭厨房增加胡桃木上柜、浅色石材防溅板和柜下任务灯；餐桌只加克制的陶艺端景。</p>
@@ -78585,7 +78585,7 @@ function cove36(){
 }
 function whole37Box(a,b,c,d,y,h,color,name,type){
  let m=box(a,b,c,d,y,h,color);m.name='V37 '+name;
- if(type && (name.includes('upholstered wall') || name.includes('wool rug') || name.includes('kitchen honed-stone backsplash') || name.includes('kitchen upper cabinet carcass') || name.includes('kitchen cabinet door')))surface(m,type,1,1);
+ if(type && (name.includes('upholstered wall') || name.includes('wool rug') || name.includes('kitchen honed-stone backsplash') || name.includes('kitchen upper cabinet carcass') || name.includes('kitchen cabinet door')))surface(m,type,Math.max(1,(c-a)/720),Math.max(1,(d-b)/720));
  return m
 }
 function whole37Glow(a,b,c,d,y,h,name){
@@ -78705,6 +78705,67 @@ function whole37Laundry(){
 }
 function whole37Design(){
  whole37Kitchen();whole37Bathrooms();whole37Bedrooms();whole37EntryHall();whole37Laundry();
+}
+
+function whole37Bedrooms(){
+ // Each decoration layer now follows its existing room toggle.
+ if(decor25){
+  whole37BedWall('secondary bedroom',4960,9485,6580,8080,'west',0xc3b6a6);
+  whole37BedWall('primary bedroom',9485,13890,6710,8510,'east',0xc8b7a2);
+  whole37BedWall('northeast bedroom',9485,13890,330,1530,'east',0xc3b6a6);
+  whole37BedWall('elder bedroom',-3665,0,7500,9000,'west',0xc3b6a6);
+  whole37Glow(8060,2060,9190,2072,1810,8,'sister loft study task light');
+  whole37Box(9284,930,9292,1900,1050,660,0xc8b89f,'sister loft pinboard','linen');
+  whole37Box(9278,920,9298,935,1040,680,0x806344,'sister loft pinboard walnut top','walnut');
+  whole37Box(9278,1895,9298,1910,1040,680,0x806344,'sister loft pinboard walnut bottom','walnut');
+  for(let [z,y0,y1,col] of [[1040,1210,1520,0x78857b],[1290,1150,1580,0xa88968],[1540,1230,1510,0x687970]])whole37Box(9277,z,9280,z+175,y0,y1-y0,col,'sister loft pinned card','linen');
+ }
+ if(soft26){
+  whole37Rug('secondary bedroom',6300,8370,1500,500,0xe3dacb);
+  whole37Rug('primary bedroom',12450,8840,1600,500,0xe5dac8);
+  whole37Rug('northeast bedroom',12600,1870,1500,470,0xe2d8c8);
+  whole37Rug('elder bedroom',-2410,9165,1500,300,0xe5dac8);
+ }
+ if(bed27){
+  whole37TableLamp(13260,7000,635,'primary bedside');
+  whole37TableLamp(13260,7900,635,'primary bedside');
+ }
+}
+function whole37Design(){
+ if(decor25){whole37Kitchen();whole37Bathrooms();whole37EntryHall();whole37Laundry();}
+ whole37Bedrooms();whole38Details();
+}
+function whole37Laundry(){
+ whole37Box(5920,-1320,6320,-950,30,235,0xb9a585,'laundry hamper','linen');
+ for(let i=0;i<5;i++)whole37Box(5940+i*74,-1326,5948+i*74,-944,48,195,0xd0bea1,'woven hamper rib','wood');
+ whole37Box(5280,-1120,5840,-1108,2450,14,0x927e68,'utility drying rail','walnut');
+ whole37Glow(5225,-1020,5237,-380,1810,8,'laundry task light');
+}
+function whole38Throw(name,x0,x1,z0,z1,color){
+ let t=whole37Box(x0,z0,x1,z1,592,14,color,name+' folded bed throw','linen');t.name='V38 '+name+' folded bed throw';
+ whole37Box(x0+24,z0+45,x0+32,z1-45,607,2,0xd0c5b3,name+' throw woven edge','linen');
+ return t;
+}
+function whole38Details(){
+ if(bed27){
+  // Foot-of-bed throws add a calm accent without changing the bed footprints.
+  whole38Throw('secondary bedroom',6910,7205,6595,8065,0xbdb2a0);
+  whole38Throw('primary bedroom',11600,11900,6730,8490,0xb5b0a4);
+  whole38Throw('northeast bedroom',11610,11900,350,1510,0xc3b7a6);
+  whole38Throw('elder bedroom',-1690,-1400,7520,8980,0xc0b3a1);
+ }
+ if(decor25){
+  // Two lightweight garments hang inside the already modelled utility/laundry zone.
+  for(let [x,z,w,color] of [[5340,-1110,235,0xc5b9a7],[5620,-1110,235,0x8f9a8b]]){
+   let hanger=edge24('v38LaundryHanger',x,0,z,[[0,2470,0],[w*.5,2490,0],[w,2470,0]],8,0x806344);hanger.name='V38 laundry hanger';
+   let shirt=whole37Box(x+12,z-12,x+w-12,z-2,1915,535,color,'laundry hanging garment','linen');
+   shirt.name='V38 laundry hanging garment';
+   whole37Box(x+w*.42,z-16,x+w*.58,z-10,1905,40,0xc8baa7,'laundry collar seam','linen');
+  }
+  // A couple of subtle textile folds complete the tea-balcony seating without adding furniture.
+  whole37Box(2120,10200,2270,10320,752,8,0xc1b39f,'balcony tea napkin','linen');
+  whole37Box(2140,10210,2250,10218,763,3,0x9f896d,'balcony tea napkin stitch','linen');
+ }
 }
 
 function build(){
@@ -78921,7 +78982,7 @@ el('door').onclick=()=>{if(!closed&&x>-395&&x<135&&z>4585&&z<5665)return;closed=
 el('change').onclick=()=>{proposal=!proposal;build();keys.clear();if(!valid(x,z))[,x,z,angle]=data.r[idx];el('change').textContent=proposal?'切回毛坯':'查看改造';refresh()}
 el('furn').onclick=()=>{furnished=!furnished;build();keys.clear();if(!valid(x,z))[,x,z,angle]=data.r[idx];refresh()}
 el('prev').onclick=()=>{previous=!previous;build();keys.clear();if(!valid(x,z))[,x,z,angle]=data.r[idx];refresh()}
-function refresh(){time16();el('material32').hidden=!proposal;el('material32').textContent=material32?'恢复基础材质':'应用 V37 材质';el('bed27').hidden=!proposal||!furnished;el('bed27').textContent=bed27?'隐藏床品细节':'显示床品细节';el('soft26').hidden=!proposal;el('soft26').textContent=soft26?'隐藏窗帘与地毯':'显示窗帘与地毯';el('decor25').hidden=!proposal;el('decor25').textContent=decor25?'隐藏装修细节':'显示装修细节';for(let id of ['roof','finish'])el(id).hidden=!proposal||bird&&id==='roof';el('roof').textContent=soffit?'隐藏吊顶':'显示吊顶';el('finish').textContent=finish?'关闭纹理':'显示纹理';el('prev').hidden=!proposal||!furnished;el('prev').textContent=previous?'显示柜门':'查看柜内';el('furn').hidden=!proposal;el('furn').textContent=furnished?'隐藏家具':'显示家具';el('furn').classList?.toggle('on',furnished);el('door').hidden=!proposal;el('door').textContent=closed?'打开长辈房门':'关闭长辈房门';for(let m of ceil)m.visible=!bird;el('top').textContent=bird?'返回室内':'鸟瞰';el('title').textContent=(proposal?(previous&&furnished?'V37 柜内 · ':'V37 · '):'毛坯 · ')+(bird?'全屋':data.r[idx][0]);[...el('list').children].forEach((b,i)=>b.classList.toggle('on',b.textContent===data.r[idx][0]&&!bird));vis=true}
+function refresh(){time16();el('material32').hidden=!proposal;el('material32').textContent=material32?'恢复基础材质':'应用 V38 材质';el('bed27').hidden=!proposal||!furnished;el('bed27').textContent=bed27?'隐藏床品细节':'显示床品细节';el('soft26').hidden=!proposal;el('soft26').textContent=soft26?'隐藏窗帘与地毯':'显示窗帘与地毯';el('decor25').hidden=!proposal;el('decor25').textContent=decor25?'隐藏装修细节':'显示装修细节';for(let id of ['roof','finish'])el(id).hidden=!proposal||bird&&id==='roof';el('roof').textContent=soffit?'隐藏吊顶':'显示吊顶';el('finish').textContent=finish?'关闭纹理':'显示纹理';el('prev').hidden=!proposal||!furnished;el('prev').textContent=previous?'显示柜门':'查看柜内';el('furn').hidden=!proposal;el('furn').textContent=furnished?'隐藏家具':'显示家具';el('furn').classList?.toggle('on',furnished);el('door').hidden=!proposal;el('door').textContent=closed?'打开长辈房门':'关闭长辈房门';for(let m of ceil)m.visible=!bird;el('top').textContent=bird?'返回室内':'鸟瞰';el('title').textContent=(proposal?(previous&&furnished?'V38 柜内 · ':'V38 · '):'毛坯 · ')+(bird?'全屋':data.r[idx][0]);[...el('list').children].forEach((b,i)=>b.classList.toggle('on',b.textContent===data.r[idx][0]&&!bird));vis=true}
 [0,32,3,1,10,12,6,14,8,30,25,18,17,29,31,19,27,28,11,24,26,21,23,16,2,4,5,7,9,13,15,20,22].forEach(i=>{let b=document.createElement('button');b.textContent=data.r[i][0];b.onclick=()=>choose(i);el('list').append(b)})
 el('top').onclick=()=>{bird=!bird;refresh()};el('flip').onclick=()=>{bird=false;angle+=Math.PI;pitch=0;refresh()};el('reset30').onclick=()=>choose(idx);el('eye').onchange=()=>vis=true
 function resize(){renderer.setPixelRatio(Math.min(v.clientWidth<760?1.35:1.75,devicePixelRatio));renderer.setSize(v.clientWidth,v.clientHeight,false);cam.aspect=v.clientWidth/v.clientHeight;vis=true}
