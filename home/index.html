@@ -86428,6 +86428,284 @@ function shoe49(){
  edit36Owner=prior;
 }
 
+function sisterHide53(){
+ const seen=new Set();
+ function mid(a,c){return (a+c)*0.5}
+ function overlap(b,x0,x1,z0,z1,y0,y1){
+  return b.min.x<x1&&b.max.x>x0&&b.min.z<z1&&b.max.z>z0&&b.min.y<y1&&b.max.y>y0;
+ }
+ function keep(mesh,b){
+  if(mesh.userData&&mesh.userData.closet48!=null)return true;
+  const n=String(mesh.name||'');
+  if(/door|glass|window|pane|pinboard|postcard|pinned|still life|journal|jade|sprig|lamp|brush|pencil/i.test(n))return true;
+  if(b.min.x>=9265&&b.max.x<=9320)return true;
+  if(b.min.x>=7680&&b.max.x<=8260&&b.min.z>=660&&b.max.z<=2095&&b.min.y<1600&&b.max.y<=1780)return true;
+  return false;
+ }
+ function consider(mesh){
+  if(!mesh||!mesh.isMesh||!mesh.visible||seen.has(mesh))return;
+  if(String(mesh.name||'').startsWith('Sister53'))return;
+  mesh.updateWorldMatrix(true,false);
+  const b=new T.Box3().setFromObject(mesh);
+  if(!isFinite(b.min.x)||b.isEmpty())return;
+  const cx=mid(b.min.x,b.max.x),cz=mid(b.min.z,b.max.z);
+  if(cx<7700||cx>9300||cz<0||cz>3140)return;
+  if(keep(mesh,b))return;
+  const loft=b.min.y>=1650&&cx>=7680&&cx<=9320&&cz>=0&&cz<=3140;
+  const stair=overlap(b,7680,8250,2050,3160,0,980);
+  const chair=overlap(b,8480,8980,620,1080,0,850);
+  const desk=overlap(b,7760,9250,0,640,0,760)&&b.min.y<740;
+  if(loft||stair||chair||desk)mesh.visible=false;
+  seen.add(mesh);
+ }
+ function walk(node){
+  if(!node)return;
+  if(node.isMesh)consider(node);
+  for(const child of node.children||[])walk(child);
+ }
+ const loftRoot=edit36Roots[117];
+ if(loftRoot){
+  loftRoot.traverse(function(mesh){
+   if(!mesh||!mesh.isMesh)return;
+   if(String(mesh.name||'').startsWith('Sister53'))return;
+   mesh.visible=false;
+   seen.add(mesh);
+  });
+ }
+ for(const mesh of parts)consider(mesh);
+ walk(edit36Roots[119]);
+}
+function sisterLoft53(){
+ const rooted=!!edit36Roots[117];
+ const root=rooted?edit36Roots[117]:scene;
+ const base=rooted&&edit36Base[117]?edit36Base[117]:{x:0,z:0};
+ const walnut=new T.MeshStandardMaterial({color:0x8a5a3a,roughness:.63,metalness:.04});
+ const walnutDark=new T.MeshStandardMaterial({color:0x75482c,roughness:.66,metalness:.03});
+ const linen=new T.MeshStandardMaterial({color:0xe7d6bd,roughness:.9,metalness:0});
+ const pillowCloth=new T.MeshStandardMaterial({color:0xf2e4d0,roughness:.86,metalness:0});
+ function add(name,geo,wx,y,wz,mat){
+  const mesh=new T.Mesh(geo,mat);
+  mesh.name=name;
+  mesh.position.set(wx-base.x,y,wz-base.z);
+  mesh.castShadow=mesh.receiveShadow=true;
+  root.add(mesh);
+  return mesh;
+ }
+ const x0=7705,x1=8380,z0=2075,z1=2520,deckTop=1750;
+ const cx=(x0+x1)*.5,cz=(z0+z1)*.5,spanX=x1-x0,spanZ=z1-z0;
+ add('Sister53 loft deck',new T.BoxGeometry(spanX,88,spanZ),cx,deckTop-44,cz,walnut);
+ add('Sister53 loft south fascia',new T.BoxGeometry(spanX,148,48),cx,deckTop-74,z1-24,walnutDark);
+ add('Sister53 loft north fascia',new T.BoxGeometry(spanX,78,26),cx,deckTop-39,z0+13,walnut);
+ add('Sister53 loft west beam',new T.BoxGeometry(36,100,spanZ),x0+18,deckTop-50,cz,walnut);
+ add('Sister53 loft east beam',new T.BoxGeometry(36,100,spanZ),x1-18,deckTop-50,cz,walnut);
+ add('Sister53 loft underside',new T.BoxGeometry(spanX-70,12,spanZ-64),cx,deckTop-88-10,cz-8,walnutDark);
+ add('Sister53 loft joist west',new T.BoxGeometry(40,46,spanZ-58),8025,deckTop-88-23,cz-6,walnut);
+ add('Sister53 loft joist mid',new T.BoxGeometry(40,46,spanZ-58),8500,deckTop-88-23,cz-6,walnut);
+ add('Sister53 loft joist east',new T.BoxGeometry(40,46,spanZ-58),8975,deckTop-88-23,cz-6,walnut);
+ add('Sister53 loft mattress',new RoundedBoxGeometry(680,118,560,2,26),cx,deckTop+59,cz-8,linen);
+ const railZ=2090,railA=x0+40,railB=x1-30,railC=(railA+railB)*.5;
+ for(const px of [x0+70,cx,x1-70]){
+  add('Sister53 loft safety post',new T.BoxGeometry(30,428,30),px,deckTop+214,railZ,walnut);
+ }
+ add('Sister53 loft safety rail',new T.BoxGeometry(railB-railA,38,32),railC,deckTop+410,railZ,walnut);
+ add('Sister53 loft safety midrail',new T.BoxGeometry(railB-railA,26,24),railC,deckTop+248,railZ,walnut);
+ const pillow=add('Sister53 loft pillow',new RoundedBoxGeometry(420,96,220,3,36),cx+80,deckTop+118+48,cz-40,pillowCloth);
+ pillow.rotation.y=.14;
+}
+function sisterStairs53(){
+ if(scene.getObjectByName('Sister53 stair 0'))return;
+ const face=0x8c8880,edge=0x6a6660,round=typeof RoundedBoxGeometry==='function';
+ const skin={};
+ function paint(c){return skin[c]||(skin[c]=new T.MeshStandardMaterial({color:c,roughness:.7,metalness:.04}))}
+ function slab(name,x0,x1,z0,z1,y0,y1,col,rad){
+  const w=x1-x0,h=y1-y0,d=z1-z0,r=rad||0;
+  const g=round&&r>1?new RoundedBoxGeometry(w,h,d,2,r):new T.BoxGeometry(w,h,d);
+  const m=new T.Mesh(g,paint(col));
+  m.position.set((x0+x1)*.5,(y0+y1)*.5,(z0+z1)*.5);
+  m.name=name;m.castShadow=true;m.receiveShadow=true;scene.add(m);return m
+ }
+ slab('Sister53 stair 0',7710,8580,2480,3120,0,300,face,22);
+ slab('Sister53 stair riser 0',7722,8568,3108,3120,10,290,edge,0);
+ slab('Sister53 stair 1',7710,8460,2260,2780,300,660,face,20);
+ slab('Sister53 stair riser 1',7722,8448,2768,2780,310,650,edge,0);
+ slab('Sister53 stair 2',7710,8340,2100,2480,660,1040,face,18);
+ slab('Sister53 stair riser 2',7722,8328,2468,2480,670,1030,edge,0);
+ slab('Sister53 stair panel',7710,7920,2095,2260,1040,1750,face,12);
+}
+function sisterWardrobe53(){
+ if(scene.getObjectByName('Sister53 wardrobe crown'))return;
+ const beige=0xe6e1d8,iron=0x2a2724,seam=0xd4cec4;
+ const paint=new T.MeshStandardMaterial({color:beige,roughness:.58,metalness:0});
+ const dark=new T.MeshStandardMaterial({color:iron,roughness:.38,metalness:.18});
+ const line=new T.MeshStandardMaterial({color:seam,roughness:.6,metalness:0});
+ function cloneMat(src,dst){
+  if(!src||!src.material)return;
+  const next=dst.clone();
+  next.map=null;src.material=next;
+ }
+ function slab(name,x0,x1,z0,z1,y0,y1,mat){
+  const m=new T.Mesh(new T.BoxGeometry(x1-x0,y1-y0,z1-z0),mat);
+  m.name='Sister53 wardrobe '+name;
+  m.position.set((x0+x1)*.5,(y0+y1)*.5,(z0+z1)*.5);
+  m.castShadow=true;m.receiveShadow=true;scene.add(m);return m;
+ }
+ const doors=parts.filter(m=>m.userData&&m.userData.closet48===7710);
+ for(const door of doors){
+  cloneMat(door,paint);
+  const handle=parts[parts.indexOf(door)+1];
+  if(handle&&handle!==door)cloneMat(handle,dark);
+ }
+ for(const mesh of parts){
+  if(!mesh||!mesh.visible||(mesh.userData&&mesh.userData.closet48===7710))continue;
+  if(String(mesh.name||'').startsWith('Sister53'))continue;
+  mesh.updateWorldMatrix(true,false);
+  const b=new T.Box3().setFromObject(mesh);
+  if(!isFinite(b.min.x)||b.isEmpty())continue;
+  const cx=(b.min.x+b.max.x)*.5,cz=(b.min.z+b.max.z)*.5;
+  if(cx<7705||cx>8240||cz<680||cz>2080||b.min.y>200||b.max.y>1765)continue;
+  const sx=b.max.x-b.min.x,sz=b.max.z-b.min.z,sy=b.max.y-b.min.y;
+  cloneMat(mesh,sx<12&&sz<16&&sy>200?dark:paint);
+ }
+ slab('crown',7712,8218,690,1476,1740,2968,paint);
+ slab('face',8218,8232,692,1474,1742,2964,paint);
+ slab('seam',8219,8233,1078,1086,1742,2964,line);
+ slab('handle left',8232,8238,1048,1056,2140,2480,dark);
+ slab('handle right',8232,8238,1104,1112,2140,2480,dark);
+}
+function sisterDesk53(){
+ const pale=0xd9d6cf, metal=0x9aa0a6;
+ const root=edit36Roots[119], base=edit36Base[119]||{x:7760,z:20};
+ const parent=root||scene;
+ function box(name,x,y,z,w,h,d,color){
+  const m=new T.Mesh(new T.BoxGeometry(w,h,d), new T.MeshStandardMaterial({color,roughness:.72,metalness:color===metal?.35:0}));
+  m.name='Sister53 desk '+name;
+  if(root){m.position.set(x-base.x,y+h/2,z-base.z)}
+  else m.position.set(x+w/2,y+h/2,z+d/2);
+  if(root){m.position.x+=w/2;m.position.z+=d/2}
+  m.castShadow=true;m.receiveShadow=true;parent.add(m);return m
+ }
+ box('top',7780,720,20,1440,40,540,pale);
+ box('west return',7780,0,20,40,720,540,pale);
+ box('east return',9180,0,20,40,720,540,pale);
+ box('apron',7820,680,20,1360,40,36,pale);
+ for(const x of [7920,8480,9040]) box('leg',x,0,480,28,720,28,metal);
+}
+function sisterChair53(){
+ const rooted=!!edit36Roots[119];
+ const root=rooted?edit36Roots[119]:scene;
+ const base=rooted&&edit36Base[119]?edit36Base[119]:{x:0,z:0};
+ const frame=new T.MeshStandardMaterial({color:0xc9cdd1,roughness:.46,metalness:.06});
+ const meshMat=new T.MeshStandardMaterial({color:0x2a2a2a,transparent:true,opacity:.78,roughness:.82,metalness:0,side:T.DoubleSide});
+ const metal=new T.MeshStandardMaterial({color:0x8d9398,roughness:.26,metalness:.68});
+ const ink=new T.MeshStandardMaterial({color:0x2a2a2a,roughness:.58,metalness:.04});
+ const chair=new T.Group();
+ chair.name='Sister53 chair';
+ chair.position.set(8480-base.x,0,720-base.z);
+ root.add(chair);
+ function add(name,geo,x,y,z,mat,parent,rx,ry,rz){
+  const m=new T.Mesh(geo,mat);
+  m.name=name;
+  m.position.set(x,y,z);
+  if(rx||ry||rz)m.rotation.set(rx||0,ry||0,rz||0);
+  m.castShadow=m.receiveShadow=true;
+  (parent||chair).add(m);
+  return m;
+ }
+ add('Sister53 chair hub',new T.LatheGeometry([
+  new T.Vector2(0,0),new T.Vector2(56,0),new T.Vector2(62,8),new T.Vector2(34,26),new T.Vector2(16,32)
+ ],16),0,16,0,metal);
+ for(let i=0;i<5;i++){
+  const a=i*Math.PI*.4;
+  add('Sister53 chair base arm',new T.BoxGeometry(44,14,272),Math.sin(a)*136,32,Math.cos(a)*136,metal,chair,0,a,0);
+  const cx=Math.sin(a)*262,cz=Math.cos(a)*262;
+  add('Sister53 chair caster stem',new T.CylinderGeometry(7,7,24,10),cx,22,cz,metal);
+  const caster=new T.Group();
+  caster.position.set(cx,0,cz);
+  caster.rotation.y=a;
+  chair.add(caster);
+  const wheel=new T.Mesh(new T.CylinderGeometry(16,16,14,12),ink);
+  wheel.name='Sister53 chair caster';
+  wheel.rotation.z=Math.PI/2;
+  wheel.position.set(0,16,0);
+  wheel.castShadow=wheel.receiveShadow=true;
+  caster.add(wheel);
+ }
+ add('Sister53 chair lift',new T.CylinderGeometry(17,19,312,12),0,232,0,metal);
+ add('Sister53 chair lift sleeve',new T.CylinderGeometry(26,32,66,12),0,88,0,frame);
+ add('Sister53 chair mechanism',new T.BoxGeometry(170,28,170),0,396,6,metal);
+ add('Sister53 chair seat pan',new RoundedBoxGeometry(470,32,440,2,16),0,426,6,frame);
+ add('Sister53 chair seat',new RoundedBoxGeometry(438,22,402,2,14),0,441,2,ink);
+ add('Sister53 chair recline joint',new T.CylinderGeometry(12,12,46,10),-86,452,148,metal,chair,0,0,Math.PI/2);
+ add('Sister53 chair recline joint',new T.CylinderGeometry(12,12,46,10),86,452,148,metal,chair,0,0,Math.PI/2);
+ const back=new T.Group();
+ back.position.set(0,456,166);
+ back.rotation.x=.12;
+ chair.add(back);
+ add('Sister53 chair frame left',new T.BoxGeometry(28,548,34),-210,270,12,frame,back);
+ add('Sister53 chair frame right',new T.BoxGeometry(28,548,34),210,270,12,frame,back);
+ add('Sister53 chair frame top',new T.BoxGeometry(436,30,32),0,544,14,frame,back);
+ add('Sister53 chair frame lumbar',new T.BoxGeometry(392,38,26),0,122,6,frame,back);
+ const net=new T.BoxGeometry(390,508,8,8,10,1);
+ const pos=net.attributes.position;
+ for(let i=0;i<pos.count;i++){
+  const x=pos.getX(i);
+  pos.setZ(i,pos.getZ(i)-26*(x*x)/38025);
+ }
+ net.computeVertexNormals();
+ add('Sister53 chair mesh back',net,0,272,2,meshMat,back);
+ add('Sister53 chair arm post left',new T.BoxGeometry(22,196,22),-234,548,18,frame);
+ add('Sister53 chair arm post right',new T.BoxGeometry(22,196,22),234,548,18,frame);
+ add('Sister53 chair arm left',new RoundedBoxGeometry(54,24,230,2,10),-234,654,-12,frame);
+ add('Sister53 chair arm right',new RoundedBoxGeometry(54,24,230,2,10),234,654,-12,frame);
+}
+function sisterWindow53(){
+ if(scene.getObjectByName('Sister53 window blind'))return;
+ function add(name,geo,x,y,z,mat){
+  const mesh=new T.Mesh(geo,mat);
+  mesh.name=name;
+  mesh.position.set(x,y,z);
+  mesh.castShadow=true;
+  mesh.receiveShadow=true;
+  scene.add(mesh);
+  return mesh;
+ }
+ const pale=new T.MeshStandardMaterial({color:0xe8e4dc,roughness:.88,metalness:0,side:T.DoubleSide});
+ const cx=(8430+9200)*.5,spanX=9200-8430,zBlind=40;
+ add('Sister53 window rail',new T.BoxGeometry(spanX,22,16),cx,2390,zBlind,pale);
+ add('Sister53 window rail',new T.BoxGeometry(spanX,18,14),cx,830,zBlind,pale);
+ add('Sister53 window stile',new T.BoxGeometry(10,1560,12),8436,1610,zBlind,pale);
+ add('Sister53 window stile',new T.BoxGeometry(10,1560,12),9194,1610,zBlind,pale);
+ const slatH=24,gap=52,pitch=slatH+gap,y0=848,y1=2368;
+ for(let y=y0;y<=y1;y+=pitch){
+  add('Sister53 window blind',new T.BoxGeometry(spanX-18,slatH,8),cx,y,zBlind,pale);
+ }
+ const lit=(typeof glow!=='undefined'&&glow)?glow:new T.MeshStandardMaterial({color:0xffe6c8,emissive:0xffe6c8,emissiveIntensity:2,roughness:.35,metalness:0});
+ const ring=new T.MeshStandardMaterial({color:0xcfc8be,roughness:.48,metalness:.18});
+ for(const [lx,ly,lz] of [[8200,2990,700],[9000,2990,700]]){
+  add('Sister53 downlight ring',new T.CylinderGeometry(46,46,10,24),lx,ly,lz,ring);
+  add('Sister53 downlight',new T.CylinderGeometry(32,32,8,24),lx,ly-7,lz,lit);
+ }
+ let paleShade=false;
+ scene.traverse(function(mesh){
+  if(paleShade||!mesh||!mesh.isMesh||!mesh.visible)return;
+  const n=String(mesh.name||'');
+  if(!/shade|lamp/i.test(n)||n.startsWith('Sister53'))return;
+  mesh.updateWorldMatrix(true,false);
+  const b=new T.Box3().setFromObject(mesh);
+  const mx=(b.min.x+b.max.x)*.5,my=(b.min.y+b.max.y)*.5,mz=(b.min.z+b.max.z)*.5;
+  if(mx<8050||mx>8400||mz<80||mz<40||mz>420||my<880||my>1280)return;
+  const col=mesh.material&&mesh.material.color;
+  if(col&&col.r>.78&&col.g>.74&&col.b>.62)paleShade=true;
+ });
+ if(!paleShade){
+  const shade=add('Sister53 lamp shade',new T.CylinderGeometry(24,80,90,20,1,true),8272,1058,279,new T.MeshStandardMaterial({color:0xf6f3ec,roughness:.86,metalness:0,side:T.DoubleSide}));
+  shade.castShadow=false;
+ }
+}
+function sisterLayout53(){
+ sisterHide53();sisterLoft53();sisterStairs53();sisterWardrobe53();sisterDesk53();sisterChair53();sisterWindow53();
+}
+
 function details(){
 
  if(soft26&&proposal&&furnished){
@@ -87361,6 +87639,7 @@ for(let k=0;k<6200;k++){ctx.fillStyle=k%2?'#574d3721':'#fff9ee40';ctx.fillRect(r
 }
 common48();
 for(let [i,items] of Object.entries(edit36Parts)){let root=edit36Roots[i],b=edit36Base[i];for(let m of items){root.add(m);m.position.x-=b.x;m.position.z-=b.z}}
+sisterLayout53();
 }
 el('decor25').onclick=()=>{decor25=!decor25;build();refresh()}
 el('material32').onclick=()=>{material32=!material32;build();refresh()}
