@@ -81194,7 +81194,7 @@ function wallMirror43(){
  const target=flatRT43,rc=sideCam43;
  const scale=t===11?.98:.40;
  const mirrorLimit=compactGpu43?660:1024;
- const ratio=Math.min(scale,mirrorLimit/Math.max(vv43.width,vv43.height))*(motion46.reduced?.82:1);
+ const ratio=Math.min(scale,mirrorLimit/Math.max(quality50.renderWidth(),quality50.renderHeight()))*(motion46.reduced?.82:1);
  const wd=Math.max(8,Math.floor(vv43.width*ratio)),ht=Math.max(8,Math.floor(vv43.height*ratio));
  if(target.width!==wd||target.height!==ht)target.setSize(wd,ht);
  rc.copy(cam,false);
@@ -81261,7 +81261,7 @@ const post43=(()=>{
    type:hi?T.HalfFloatType:T.UnsignedByteType,samples
  });
  const uni={
-   col43:{value:target.texture},z43:{value:depth},
+   col43:{value:target.texture},z43:{value:depth},upscale50:{value:0},
    res43:px43,aspect43:{value:new T.Vector2(1,1)},nearFar43:{value:new T.Vector2(12,100000)},filmDay43:soft43,
    strength43:{value:1}
  };
@@ -81273,7 +81273,7 @@ const post43=(()=>{
    uniform vec2 res43,aspect43,nearFar43;
    uniform vec4 filmDay43;
    uniform sampler2D col43,z43;
-   uniform float strength43;
+   uniform float strength43,upscale50;
    #ifdef ACCUMULATE47
    uniform float phase47,weight47;
    #endif
@@ -81347,6 +81347,18 @@ const post43=(()=>{
      vec2 uv=tc43,px=1./res43;
      float day=filmDay43.x;
      vec3 c=texture2D(col43,uv).rgb;
+     // Contrast-adaptive reconstruction when the internal buffer is smaller than
+     // the canvas. Suppress detail below the noise floor and limit overshoot.
+     if(upscale50>.001){
+       vec2 sp=px;
+       vec3 n=texture2D(col43,uv+vec2(0.,sp.y)).rgb,s=texture2D(col43,uv-vec2(0.,sp.y)).rgb,e=texture2D(col43,uv+vec2(sp.x,0.)).rgb,w=texture2D(col43,uv-vec2(sp.x,0.)).rgb;
+       vec3 detail=c-(n+s+e+w)*.25;
+       float l=dot(c,luma46);
+       float guard=smoothstep(.004,.115,l)*(.60+.40*(1.-smoothstep(.16,.82,l)));
+       vec3 limitVec=max(abs(c)*.105,vec3(.012));
+       detail=clamp(detail*guard,-limitVec,limitVec);
+       c=max(vec3(0.),c+detail*upscale50);
+     }
      float edge=dot(uv-.5,uv-.5);
      float contact=mix(1.,ao43(uv),strength43);
      // A small optical halo confined to windows, glass, and luminous panels.
@@ -81442,9 +81454,10 @@ const post43=(()=>{
  }
  return {uni,target,still48:()=>history47?.texture,render(n=0){
   const active=selectTarget();
-  const scale=active===target?1:compactGpu43?.78:Math.min(.9,Math.max(.55,Math.sqrt(1450000/(v.width*v.height))));
-  const w=Math.round(v.width*scale),h=Math.round(v.height*scale);
+  const w=quality50.renderWidth(),h=quality50.renderHeight();
   if(active.width!==w||active.height!==h)active.setSize(w,h);
+  const ratio=Math.min(v.width/w,v.height/h);
+  uni.upscale50.value=ratio>1.04?Math.min(.78,(ratio-1.)*.93):0.;
   uni.col43.value=active.texture;
   uni.z43.value=active.depthTexture;
   px43.value.set(w,h);
@@ -81497,7 +81510,7 @@ function redraw43(){
  scene.updateMatrixWorld();
  scene.matrixWorldAutoUpdate=false;
  live44.render();
- const W=v.width,H=v.height;
+ const W=quality50.renderWidth(),H=quality50.renderHeight();
  px43.value.set(W,H);
  soft43.value.set(night?0:1,warm28?1:0,matched43&&fieldReady43?1:0,bird?1:0);
  if(fieldReady43&&matched43&&!bird)wallMirror43();
@@ -88058,15 +88071,17 @@ function view39Tea(){resetLens();customView='茶席近景';idx=1;applyPose44(-1)
 let teaView=document.createElement('button');teaView.textContent='茶席近景';teaView.dataset.preset=-1;teaView.onclick=()=>window.visit46(-1);el('list').prepend(teaView)
 el('top').onclick=()=>{bird=!bird;birdView46.reset();refresh()};el('flip').onclick=()=>{bird=false;angle+=Math.PI;pitch=0;refresh()};el('reset30').onclick=()=>customView?view39Tea():choose(idx);el('eye').onchange=()=>{usePresetEye43=el('eye').value==='auto';vis=true}
 const quality50=window.quality50=(()=>{
- const steps=[1,.83,.69,.59,.52], labels={auto:'自动',smooth:'流畅优先',fine:'画质优先'};
+ const steps=[1,.825,.685,.59], labels={auto:'自动',smooth:'流畅优先',fine:'画质优先'};
  const stored=(()=>{try{const m=localStorage.getItem('qingchuang.quality50');return labels[m]?m:'auto'}catch{return 'auto'}})();
  let mode=stored,scale=1,baseW=1,baseH=1,cssW=1,cssH=1,density=1,last=0,lastChange=0,lastActive=-1,frames=0,sum=0,peak=0,fps=60,drops=0,framesTotal=0,recovering=false,restoring=true,recovered=false;
  let button=null;
  const changed=()=>{vis=true;motionRough50.value=mode==='smooth'||mode==='auto'&&(recovering||scale<.95)?1:0;if(button){button.title='画质：'+labels[mode]+' · 静止清晰，移动自适应';button.setAttribute('aria-label','切换画质，当前'+labels[mode]);button.dataset.quality=mode}};
+ function renderWidth(){return Math.max(1,Math.round(baseW*scale))}
+ function renderHeight(){return Math.max(1,Math.round(baseH*scale))}
  function apply(){
    if(!baseW)return;
-   const w=Math.max(320,Math.floor(baseW*scale)),h=Math.max(240,Math.floor(baseH*scale));
-   if(v.width!==w||v.height!==h)renderer.setDrawingBufferSize(w,h,1);
+   // The canvas always keeps the final output density. Only the scene target is reduced.
+   if(v.width!==baseW||v.height!==baseH)renderer.setDrawingBufferSize(baseW,baseH,1);
  }
  function configure(w,h,d){
    const cap=mode==='fine'?(compactGpu43?2.0:2.15):compactGpu43?1.55:1.75,budget=compactGpu43?(mode==='fine'?1.65e6:1.2e6):(mode==='fine'?5.9e6:4.2e6);
@@ -88097,8 +88112,8 @@ const quality50=window.quality50=(()=>{
    scale=1;recovering=false;restoring=true;recovered=true;lastChange=t;last=t;lastActive=t;apply();changed();return true
  }
  function bind(node){button=node;changed()}
- return {configure,frame,idle,setMode,cycle,bind,modes:Object.keys(labels),
-   get mode(){return mode},get scale(){return scale},get coarse(){return mode==='smooth'||mode==='auto'&&(recovering||scale<.95)},stats:()=>({mode,label:labels[mode],scale:+scale.toFixed(3),buffer:[v.width,v.height],base:[baseW,baseH],density:+density.toFixed(3),fps,intervals:frames,slow:drops,reduced:motion46.reduced,frames:framesTotal})}
+ return {configure,frame,idle,setMode,cycle,bind,renderWidth,renderHeight,modes:Object.keys(labels),
+   get mode(){return mode},get scale(){return scale},get coarse(){return mode==='smooth'||mode==='auto'&&(recovering||scale<.95)},stats:()=>({mode,label:labels[mode],scale:+scale.toFixed(3),buffer:[renderWidth(),renderHeight()],base:[baseW,baseH],output:[v.width,v.height],density:+density.toFixed(3),fps,intervals:frames,slow:drops,reduced:motion46.reduced,frames:framesTotal})}
 })();
 const qualityButton50=el('quality50');quality50.bind(qualityButton50);qualityButton50.onclick=()=>quality50.cycle();
 el('quality50').addEventListener('keydown',e=>{if(e.key==='q'&&e.ctrlKey&&e.altKey){e.preventDefault();quality50.cycle()}});
